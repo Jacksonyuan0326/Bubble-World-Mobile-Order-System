@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Bubble World - Order System</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- 主内容区域 -->
+        <div class="welcome-screen">
+            <!-- Logo区域 -->
+            <div class="logo-container">
+                <!-- 气泡装饰 -->
+                <div class="bubbles">
+                    <div class="bubble bubble-1"></div>
+                    <div class="bubble bubble-2"></div>
+                    <div class="bubble bubble-3"></div>
+                    <div class="bubble bubble-4"></div>
+                    <div class="bubble bubble-5"></div>
+                    <div class="bubble bubble-6"></div>
+                </div>
+                
+                <!-- Logo图片 -->
+                <div class="character-logo">
+                    <img src="../resources/systemImages/bubble world logo.png" alt="Bubble World Logo" class="logo-image">
+                </div>
+
+                <!-- 品牌文字 -->
+                <div class="brand-text">
+                    <span class="bubble-text">Bubble</span>
+                    <span class="world-text">World</span>
+                </div>
+            </div>
+
+            <!-- 欢迎文字 -->
+            <div class="welcome-message">
+                <h2>Welcome to Bubble World<br>Coquitlam</h2>
+            </div>
+
+            <!-- 语言选择按钮 -->
+            <div class="language-selection">
+                <button class="language-btn" data-lang="zh" onclick="selectLanguage('zh')">
+                    中文
+                </button>
+                <button class="language-btn" data-lang="en" onclick="selectLanguage('en')">
+                    English
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
+
