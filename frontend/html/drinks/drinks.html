@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>饮料 - Drinks</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="category-screen">
+            <!-- 顶部标题栏 -->
+            <div class="category-header">
+                <button class="back-btn" onclick="goBack()">←</button>
+                <h1 class="category-title" id="category-title">饮料</h1>
+                <div class="header-spacer"></div>
+            </div>
+
+            <!-- 积分信息和语言切换 -->
+            <div class="points-header">
+                <div class="points-info">
+                    <span class="points-icon">⭐</span>
+                    <span class="points-text" id="points-text">积分: 0</span>
+                </div>
+                <button class="language-toggle-btn" onclick="toggleLanguage()">
+                    <span class="lang-icon" id="lang-icon">🌐</span>
+                    <span id="lang-text">中文/EN</span>
+                </button>
+            </div>
+
+            <!-- 分类网格 -->
+            <div class="category-grid" id="categoryGrid"></div>
+        </div>
+
+        <!-- 底部导航栏 -->
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="navigateTo('home')">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label" id="nav-home">主页</div>
+            </div>
+            <div class="nav-item" onclick="navigateTo('cart')">
+                <div class="nav-icon">🛒</div>
+                <div class="nav-label" id="nav-cart">购物车</div>
+                <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+            </div>
+            <div class="nav-item" onclick="navigateTo('profile')">
+                <div class="nav-icon">👤</div>
+                <div class="nav-label" id="nav-profile">个人主页</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/points.js"></script>
+    <script src="../../js/menu.js"></script>
+    <script src="../../js/drinks/menu-names.js"></script>
+    <script src="../../js/drinks/drinks.js"></script>
+    <script src="../../js/mini-cart.js"></script>
+</body>
+</html>
+

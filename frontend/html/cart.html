@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>购物车 - Cart</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="cart-screen">
+            <header class="cart-header">
+                <button class="cart-back" type="button" onclick="goBack()" aria-label="返回">‹</button>
+                <h1 id="cartTitle">购物车</h1>
+                <label class="cart-table">
+                    <span id="tableLabel">桌号</span>
+                    <input id="tableNumber" type="text" inputmode="numeric" maxlength="4" aria-label="桌号">
+                </label>
+            </header>
+
+            <div id="cartList"></div>
+
+            <section class="cart-summary" id="cartSummary">
+                <div class="cart-summary-row">
+                    <span id="subtotalLabel">商品合计</span>
+                    <span id="subtotalValue">$0.00</span>
+                </div>
+                <div class="cart-summary-row">
+                    <span id="taxLabel">税 5%</span>
+                    <span id="taxValue">$0.00</span>
+                </div>
+                <div class="cart-summary-row emphasis">
+                    <span id="paymentLabel">应付</span>
+                    <span id="paymentValue">$0.00</span>
+                </div>
+                <button class="cart-checkout" id="checkoutBtn" type="button" onclick="checkout()">结账</button>
+            </section>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="navigateTo('home')">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label" id="nav-home">主页</div>
+            </div>
+            <div class="nav-item active" onclick="navigateTo('cart')">
+                <div class="nav-icon">🛒</div>
+                <div class="nav-label" id="nav-cart">购物车</div>
+                <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+            </div>
+            <div class="nav-item" onclick="navigateTo('profile')">
+                <div class="nav-icon">👤</div>
+                <div class="nav-label" id="nav-profile">个人主页</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/menu-data.js"></script>
+    <script src="../js/cart.js"></script>
+</body>
+</html>

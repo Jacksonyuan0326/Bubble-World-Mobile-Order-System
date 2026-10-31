@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble World - Admin</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <main class="admin-shell">
+        <header class="admin-header">
+            <h1>Bubble World 管理端</h1>
+            <p>选择要处理的内容</p>
+        </header>
+
+        <section id="home" data-view="home" class="admin-home">
+            <div class="admin-choices">
+                <a class="admin-choice" href="#menu">
+                    <strong>菜品增减</strong>
+                    <span>增加或下架菜品和饮品</span>
+                </a>
+                <a class="admin-choice" href="#reviews">
+                    <strong>订单评价</strong>
+                    <span>查看每道菜和总体评价</span>
+                </a>
+                <a class="admin-choice" href="#complaints">
+                    <strong>投诉处理</strong>
+                    <span>审阅投诉并记录处理措施</span>
+                </a>
+                <a class="admin-choice" href="#analytics">
+                    <strong>数据分析</strong>
+                    <span>查看订单、小费和评价概况</span>
+                </a>
+            </div>
+        </section>
+
+        <section id="menu" data-view="menu" class="admin-panel" hidden>
+            <a class="admin-back" href="#home">返回首页</a>
+            <h2>菜品增减</h2>
+            <p>在这里增加或下架菜品和饮品。菜单编辑随后会接到这里。</p>
+        </section>
+
+        <section id="reviews" data-view="reviews" class="admin-panel" hidden>
+            <a class="admin-back" href="#home">返回首页</a>
+            <h2>订单评价</h2>
+            <div id="reviewAdmin"></div>
+        </section>
+
+        <section id="complaints" data-view="complaints" class="admin-panel" hidden>
+            <a class="admin-back" href="#home">返回首页</a>
+            <h2>投诉处理</h2>
+            <div id="complaintAdmin"></div>
+        </section>
+
+        <section id="analytics" data-view="analytics" class="admin-panel" hidden>
+            <a class="admin-back" href="#home">返回首页</a>
+            <h2>数据分析</h2>
+            <div class="admin-stats" id="analyticsSummary"></div>
+            <form id="orderLookupForm" class="admin-lookup">
+                <label for="orderLookup">订单号</label>
+                <input id="orderLookup" type="text" autocomplete="off" placeholder="输入订单号" maxlength="12">
+                <button type="submit">查询</button>
+            </form>
+            <div id="orderLookupResult"></div>
+        </section>
+    </main>
+
+    <script src="../frontend/js/feedback.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

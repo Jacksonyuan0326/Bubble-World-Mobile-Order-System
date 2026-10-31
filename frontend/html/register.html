@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>注册 - Register</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="register-screen">
+            <header class="pay-header">
+                <button class="cart-back" type="button" onclick="goBack()" aria-label="返回">‹</button>
+                <h1 id="registerTitle">注册</h1>
+            </header>
+
+            <form class="register-form" id="registerForm" novalidate>
+                <label class="register-field">
+                    <span id="nameLabel">姓名（昵称）</span>
+                    <input id="guestName" type="text" maxlength="20" autocomplete="nickname">
+                </label>
+                <label class="register-field">
+                    <span id="phoneLabel">电话</span>
+                    <input id="guestPhone" type="tel" inputmode="tel" autocomplete="tel">
+                </label>
+                <label class="register-field">
+                    <span id="emailLabel">邮箱（选填）</span>
+                    <input id="guestEmail" type="email" autocomplete="email">
+                </label>
+                <p class="register-error" id="registerError" hidden></p>
+                <button class="register-submit" id="registerSubmit" type="submit">注册</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/register.js"></script>
+</body>
+</html>

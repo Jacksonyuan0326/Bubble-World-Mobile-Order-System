@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>个人主页 - Profile</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="profile-screen">
+            <p class="profile-kicker" id="profileKicker">账户</p>
+            <h1 class="profile-title" id="profileTitle">你好</h1>
+
+            <section class="profile-card">
+                <div class="profile-avatar" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7eb8c4" stroke-width="1.7">
+                        <circle cx="12" cy="8" r="3.2"></circle>
+                        <path d="M5.8 18.6c1.3-2.8 3.4-4 6.2-4s4.9 1.2 6.2 4"></path>
+                    </svg>
+                </div>
+                <div class="profile-main">
+                    <div class="profile-name" id="memberLabel">会员</div>
+                    <div class="profile-sub" id="memberPhone">236-***-8995</div>
+                    <div class="profile-sub" id="memberEmail" hidden></div>
+                </div>
+                <div class="profile-points" id="pointsValue">0 积分</div>
+            </section>
+
+            <div class="profile-card">
+                <div class="profile-glyph" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2c2c2c" stroke-width="1.7">
+                        <rect x="4" y="4" width="6" height="6" rx="1"></rect>
+                        <rect x="14" y="4" width="6" height="6" rx="1"></rect>
+                        <rect x="4" y="14" width="6" height="6" rx="1"></rect>
+                        <path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"></path>
+                    </svg>
+                </div>
+                <div class="profile-main">
+                    <div class="profile-name" id="loyaltyLabel">会员卡</div>
+                    <div class="profile-sub" id="loyaltyNumber">8627********1591</div>
+                </div>
+                <span class="profile-chevron" aria-hidden="true">›</span>
+            </div>
+
+            <section class="profile-card profile-coupon-card">
+                <div class="profile-coupon-head">
+                    <span class="profile-glyph" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#8B6F47" stroke-width="1.7">
+                            <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h11A2.5 2.5 0 0 1 20 8.5v1.2a2 2 0 0 0 0 3.6v1.2A2.5 2.5 0 0 1 17.5 17h-11A2.5 2.5 0 0 1 4 14.5v-1.2a2 2 0 0 0 0-3.6V8.5z"></path>
+                            <path d="M12 6v11" stroke-dasharray="2 2"></path>
+                        </svg>
+                    </span>
+                    <span class="profile-name" id="couponTitle">优惠券</span>
+                </div>
+                <div id="couponList"></div>
+            </section>
+
+            <div class="profile-card">
+                <div class="profile-glyph mail" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e07a3d" stroke-width="1.7">
+                        <rect x="3.5" y="5.5" width="17" height="13" rx="2"></rect>
+                        <path d="M4 7l8 6 8-6"></path>
+                    </svg>
+                </div>
+                <div class="profile-main">
+                    <div class="profile-name" id="mailLabel">邮件通知</div>
+                    <div class="profile-sub" id="mailStatus">未订阅</div>
+                </div>
+                <button class="profile-switch" id="mailSwitch" type="button" aria-pressed="false" onclick="toggleEmail()"></button>
+            </div>
+
+            <button class="profile-card profile-row" type="button" onclick="toggleHistory()">
+                <span class="profile-glyph" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#8a8178" stroke-width="1.7">
+                        <circle cx="12" cy="12" r="8"></circle>
+                        <path d="M12 8v4.5l3 2"></path>
+                    </svg>
+                </span>
+                <span class="profile-main">
+                    <span class="profile-name" id="historyLabel">订单记录</span>
+                </span>
+                <span class="profile-chevron" id="historyChevron" aria-hidden="true">›</span>
+            </button>
+            <div class="profile-history" id="historyPanel" hidden></div>
+
+            <button class="profile-card profile-row" type="button" onclick="toggleFeedback('complaint')">
+                <span class="profile-glyph" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#d15a4a" stroke-width="1.7">
+                        <path d="M12 8v5"></path>
+                        <circle cx="12" cy="16.5" r="0.8" fill="#d15a4a" stroke="none"></circle>
+                        <path d="M12 4.5l8 14H4l8-14z"></path>
+                    </svg>
+                </span>
+                <span class="profile-main">
+                    <span class="profile-name" id="complaintLabel">投诉</span>
+                </span>
+                <span class="profile-chevron" id="complaintChevron" aria-hidden="true">›</span>
+            </button>
+            <div class="profile-history" id="complaintPanel" hidden></div>
+
+            <button class="profile-card profile-row" type="button" onclick="toggleFeedback('review')">
+                <span class="profile-glyph" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#8B6F47" stroke-width="1.7">
+                        <path d="M12 4.5l2.1 4.3 4.7.7-3.4 3.3.8 4.7L12 15.3 7.8 17.5l.8-4.7L5.2 9.5l4.7-.7L12 4.5z"></path>
+                    </svg>
+                </span>
+                <span class="profile-main">
+                    <span class="profile-name" id="reviewLabel">评价</span>
+                </span>
+                <span class="profile-chevron" id="reviewChevron" aria-hidden="true">›</span>
+            </button>
+            <div class="profile-history" id="reviewPanel" hidden></div>
+
+            <button class="profile-signout" type="button" onclick="signOut()">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M10 7V5.5A1.5 1.5 0 0 1 11.5 4h7A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 10 18.5V17"></path>
+                    <path d="M4 12h10M11 8l4 4-4 4"></path>
+                </svg>
+                <span id="signOutLabel">退出登录</span>
+            </button>
+            <button class="profile-delete" type="button" onclick="deleteAccount()" id="deleteLabel">删除账户</button>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="navigateTo('home')">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label" id="nav-home">主页</div>
+            </div>
+            <div class="nav-item" onclick="navigateTo('cart')">
+                <div class="nav-icon">🛒</div>
+                <div class="nav-label" id="nav-cart">购物车</div>
+                <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+            </div>
+            <div class="nav-item active" onclick="navigateTo('profile')">
+                <div class="nav-icon">👤</div>
+                <div class="nav-label" id="nav-profile">个人主页</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/points.js"></script>
+    <script src="../js/coupons.js"></script>
+    <script src="../js/feedback.js"></script>
+    <script src="../js/profile.js"></script>
+</body>
+</html>

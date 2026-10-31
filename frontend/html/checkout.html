@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>结账 - Checkout</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="pay-screen">
+            <header class="pay-header">
+                <button class="cart-back" type="button" onclick="goBack()" aria-label="返回">‹</button>
+                <h1 id="payTitle">支付方式</h1>
+            </header>
+
+            <p class="pay-section" id="methodLabel">支付方式</p>
+            <div class="pay-methods" id="payMethods">
+                <button class="pay-option" type="button" data-method="cash" onclick="selectPayment('cash')">
+                    <span class="pay-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#8B6F47" stroke-width="1.7">
+                            <rect x="3" y="6" width="18" height="12" rx="2"></rect>
+                            <circle cx="12" cy="12" r="2.2"></circle>
+                        </svg>
+                    </span>
+                    <span class="pay-copy">
+                        <span class="pay-name" id="cashName">现金支付</span>
+                        <span class="pay-sub" id="cashSub">移步前台</span>
+                    </span>
+                    <span class="pay-radio"></span>
+                </button>
+                <button class="pay-option" type="button" data-method="card" onclick="selectPayment('card')">
+                    <span class="pay-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#8B6F47" stroke-width="1.7">
+                            <rect x="3" y="5.5" width="18" height="13" rx="2"></rect>
+                            <path d="M3 10h18"></path>
+                        </svg>
+                    </span>
+                    <span class="pay-copy">
+                        <span class="pay-name">Credit / Debit Card</span>
+                        <span class="pay-sub" id="cardSub">刷卡支付</span>
+                    </span>
+                    <span class="pay-radio"></span>
+                </button>
+            </div>
+            <p class="pay-hint" id="payHint" hidden></p>
+
+            <p class="pay-section" id="tipLabel">小费</p>
+            <p class="tip-note" id="tipNote">小费按税前金额计算</p>
+            <div class="tip-options" id="tipOptions">
+                <button class="tip-option" type="button" data-tip="custom" onclick="selectTip('custom')">
+                    <span id="tipCustomLabel">Custom</span>
+                </button>
+                <button class="tip-option" type="button" data-tip="12" onclick="selectTip('12')">
+                    <span>12%</span>
+                    <span class="tip-amount" id="tip12Amount">$0.00</span>
+                </button>
+                <button class="tip-option" type="button" data-tip="15" onclick="selectTip('15')">
+                    <span>15%</span>
+                    <span class="tip-amount" id="tip15Amount">$0.00</span>
+                </button>
+                <button class="tip-option" type="button" data-tip="18" onclick="selectTip('18')">
+                    <span>18%</span>
+                    <span class="tip-amount" id="tip18Amount">$0.00</span>
+                </button>
+            </div>
+            <label class="tip-custom" id="tipCustomBox" hidden>
+                <span id="tipCustomCaption">小费金额</span>
+                <input id="tipCustomInput" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off">
+                <span class="tip-percent" id="tipCustomPercent" hidden></span>
+            </label>
+
+            <p class="pay-section" id="perkLabel">优惠</p>
+            <div class="pay-perk">
+                <button class="pay-perk-row" type="button" onclick="togglePoints()">
+                    <span class="pay-copy">
+                        <span class="pay-name" id="pointsName">使用积分</span>
+                        <span class="pay-sub" id="pointsHint">现有 0 积分</span>
+                    </span>
+                    <span class="pay-radio" id="pointsRadio"></span>
+                </button>
+                <button class="pay-perk-row" id="birthdayRow" type="button" onclick="selectCoupon('birthday')">
+                    <span class="pay-copy">
+                        <span class="pay-name" id="birthdayName">生日 $5 抵扣券</span>
+                        <span class="pay-sub" id="birthdayHint">注册赠送</span>
+                    </span>
+                    <span class="pay-radio" id="birthdayRadio"></span>
+                </button>
+                <button class="pay-perk-row" id="couponRow" type="button" onclick="selectCoupon('off2')">
+                    <span class="pay-copy">
+                        <span class="pay-name" id="couponName">满 $15 减 $2</span>
+                        <span class="pay-sub" id="couponHint">优惠券</span>
+                    </span>
+                    <span class="pay-radio" id="couponRadio"></span>
+                </button>
+            </div>
+
+            <div class="pay-done" id="payDone" hidden>
+                <p id="payDoneText"></p>
+                <p class="pay-order-id" id="payOrderId"></p>
+                <div class="pay-feedback-actions">
+                    <button class="pay-feedback-btn" id="payReviewBtn" type="button" onclick="openCheckoutFeedback('review')">评价</button>
+                    <button class="pay-feedback-btn" id="payComplaintBtn" type="button" onclick="openCheckoutFeedback('complaint')">投诉</button>
+                </div>
+                <div id="payFeedback"></div>
+            </div>
+        </div>
+
+        <section class="pay-bar" id="payBar">
+            <div class="pay-detail-row">
+                <span id="subtotalLabel">商品合计</span>
+                <span id="subtotalValue">$0.00</span>
+            </div>
+            <div class="pay-detail-row" id="couponLine" hidden>
+                <span id="couponLabel">优惠券</span>
+                <span id="couponValue">-$0.00</span>
+            </div>
+            <div class="pay-detail-row" id="pointsLine" hidden>
+                <span id="pointsLabel">积分抵扣</span>
+                <span id="pointsValue">-$0.00</span>
+            </div>
+            <div class="pay-detail-row">
+                <span id="taxLabel">税 5%</span>
+                <span id="taxValue">$0.00</span>
+            </div>
+            <div class="pay-detail-row" id="tipLine" hidden>
+                <span id="tipBillLabel">小费</span>
+                <span id="tipBillValue">$0.00</span>
+            </div>
+            <div class="pay-detail-row earn">
+                <span id="earnedLabel">本次获得积分</span>
+                <span id="earnedValue">0</span>
+            </div>
+            <div class="pay-submit-row">
+                <strong id="payTotal">$0.00</strong>
+                <button class="pay-submit" id="paySubmit" type="button" onclick="placeOrder()">结账</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/menu-data.js"></script>
+    <script src="../js/points.js"></script>
+    <script src="../js/coupons.js"></script>
+    <script src="../js/feedback.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/checkout.js"></script>
+</body>
+</html>
